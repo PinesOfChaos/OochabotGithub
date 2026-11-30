@@ -53,7 +53,7 @@ func save_preferences():
 
 #Set the working directory for saving/loading
 func set_working_dir(path):
-	print(path)
+	#print(path)
 	Global.WorkingDir = path
 
 func _on_button_map_editor_pressed() -> void:

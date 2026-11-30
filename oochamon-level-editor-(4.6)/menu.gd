@@ -102,7 +102,7 @@ func _draw():
 	
 		var x1 = 0
 		var y1 = 0
-		print(Global.DataTiles)
+		#print(Global.DataTiles)
 		for i in range(xstart, xend):
 			for j in range(ystart, yend):
 				x1 = i * Global.TileSize
@@ -416,7 +416,7 @@ func _on_file_dialog_save_file_selected(path):
 	if FileAccess.file_exists(path):
 		notify("File Saved")
 		Global.WorkingDir = path.left(path.rfindn("/"))+"/"
-		print(path.left(path.rfindn("/")))
+		#print(path.left(path.rfindn("/")))
 		
 		var config = ConfigFile.new()
 		config.set_value("Preferences", "DataPath", Global.DataPath)
