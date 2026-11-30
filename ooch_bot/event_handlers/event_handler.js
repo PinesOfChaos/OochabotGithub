@@ -196,7 +196,7 @@ export async function event_handler(interaction) {
                         [ItemCategory.Prism]: [],
                         [ItemCategory.Map]: [],
                         [ItemCategory.Key]: [],
-                        [ItemCategory.Skin]: [],
+                        [ItemCategory.Skin]: profile.get(interaction.user.id, `inventory.${ItemCategory.Skin}`) ?? [],
                         [ItemCategory.Treat]: [],
                     }, 'inventory');
                     profile.set(interaction.user.id, 0, `oochadex[52].caught`);

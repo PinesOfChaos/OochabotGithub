@@ -1,5 +1,5 @@
 import { MessageFlags, SlashCommandBuilder } from 'discord.js';
-import { item_data } from '../db.js';
+import { item_data, profile } from '../db.js';
 import { add_item } from '../func_play.js';
 
 export const data = new SlashCommandBuilder()
@@ -22,6 +22,7 @@ export async function execute(interaction) {
     if (isNaN(id)) return interaction.reply('You must input an item ID here.');
     let num_to_add = interaction.options.getInteger('number_to_add');
     let user_to_add = interaction.options.getUser('user');
+    if (!profile.has(user_to_add.id)) return interaction.reply({ content: `**${user_to_add.username}** doesn't have a profile yet!`, flags: MessageFlags.Ephemeral });
     add_item(user_to_add.id, id, num_to_add);
 
     interaction.reply(`Added ${num_to_add}x ${item_data.get(`${id}`, 'name')} to **${user_to_add.username}**'s inventory!`);

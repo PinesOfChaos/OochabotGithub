@@ -741,7 +741,7 @@ export async function menu_handler(interaction, init=false) {
             party_extra_buttons.components[2].setDisabled(true);
         }
 
-        /*if (user_profile.flags.includes('ev_tamagoochi'))*/ party_extra_buttons_2.components[2].setDisabled(false);
+        if (user_profile.flags.includes('ev_tamagoochi')) party_extra_buttons_2.components[2].setDisabled(false);
 
         let oochInfo = await ooch_info_container(selected_ooch, interaction.user.id);
         let party_buttons = [party_extra_buttons, party_extra_buttons_2];
@@ -904,7 +904,7 @@ export async function menu_handler(interaction, init=false) {
         }
 
         // If we have the tamagoochi flag, then enable oochamon taming.
-        /*if (user_profile.flags.includes('ev_tamagoochi'))*/ party_extra_buttons_2.components[2].setDisabled(false);
+        if (user_profile.flags.includes('ev_tamagoochi')) party_extra_buttons_2.components[2].setDisabled(false);
 
         let oochInfo = await ooch_info_container(selected_ooch, interaction.user.id);
         let party_buttons = [party_extra_buttons, party_extra_buttons_2];
