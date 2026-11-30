@@ -1234,9 +1234,9 @@ export async function menu_handler(interaction, init=false) {
 
         let feed_result = selected_ooch.type.includes(food_data.potency) || food_data.potency == -1;
         if (feed_result) {
-            selected_ooch = update_tame_value(selected_ooch, selected_ooch.tame_value + (food_data.potency == -1 ? 5 : 10));
+            selected_ooch = update_tame_value(selected_ooch, food_data.potency == -1 ? 5 : 10);
         } else {
-            selected_ooch = update_tame_value(selected_ooch, selected_ooch.tame_value - 10);
+            selected_ooch = update_tame_value(selected_ooch, -10);
         }
         remove_item(interaction.user.id, feed_item_id, 1);
 
