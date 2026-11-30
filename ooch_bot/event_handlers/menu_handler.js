@@ -1024,7 +1024,7 @@ export async function menu_handler(interaction, init=false) {
             def_iv: (selected_ooch.stats.def_iv - 1) * 20,
             spd_iv: (selected_ooch.stats.spd_iv - 1) * 20,
             variant: selected_ooch.variant
-
+            tame_value: selected_ooch.tame_value
         });
         let oochInfo = await ooch_info_container(newEvoOoch, interaction.user.id);
 

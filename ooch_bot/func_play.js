@@ -994,6 +994,7 @@ export async function create_ooch(ooch_id, ooch_options = {}) {
         spd_iv : random(0, 10),
         held_item : false,
         variant : "",
+        tame_value : 0,
     }, ...ooch_options}
 
     //Fix IV math
@@ -1059,7 +1060,7 @@ export async function create_ooch(ooch_id, ooch_options = {}) {
         stance: StanceForms.Base,
         stance_cooldown: 0,
         
-        tame_value: 0,
+        tame_value: ooch_options.tame_value,
         tame_treat_cooldown: 0,
         tame_pet_cooldown: 0,
         tame_walk_cooldown: 0,
